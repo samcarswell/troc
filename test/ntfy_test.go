@@ -95,7 +95,7 @@ func Test_NotifySkipped(t *testing.T) {
 		msgs := NtfyPollMsgs(topic, instance.NtfyToken, instance.NtfyUri)
 		assert.Equal(t, 1, len(msgs))
 		msg := msgs[0]
-		assert.Equal(t, "*"+jobName+"@"+hostname+":"+strconv.FormatInt(runinfo.ID, 10)+"* - ⚠️ Skipped", msg.Message)
+		assert.Equal(t, "*"+jobName+"@"+hostname+":"+strconv.FormatInt(runinfo.ID, 10)+"* - ⏩ Skipped", msg.Message)
 		assert.Equal(t, d.ntfyPriority, msg.Priority)
 
 		cli.Base.Run.Kill(runStartedEvent.RunId).Run()

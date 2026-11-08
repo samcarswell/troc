@@ -15,7 +15,7 @@ func FormatStatus(status RunStatus, showEmoji bool) string {
 	case RunStatusRunning:
 		return formatEmoji("🚀", showEmoji) + string(status)
 	case RunStatusSkipped:
-		return formatEmoji("⚠️", showEmoji) + string(status)
+		return formatEmoji("⏩", showEmoji) + string(status)
 	case RunStatusTerminated:
 		return formatEmoji("💥", showEmoji) + string(status)
 	}

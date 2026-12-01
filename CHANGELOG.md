@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-02
+
+### Changed
+- `Skipped` emoji.
+- `exec` will now check if a run of state `Running` has a PID that exists; if the PID does not exist, it will treat the run as orphaned, marked it as `Terminated` and continue with the current run rather than skipping.
+
 ## [0.6.0] - 2026-08-21
 
 ### Added

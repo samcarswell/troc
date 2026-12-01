@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"strconv"
 
-	"github.com/samcarswell/troc/cmd/lib"
 	"github.com/samcarswell/troc/config"
 	"github.com/samcarswell/troc/core"
 	"github.com/samcarswell/troc/opts"
@@ -35,7 +34,7 @@ This command will set is_archived=true on the run,
 			}
 		}
 
-		err = lib.ArchiveRun(cmd.Context(), queries, runRow.Run, logger)
+		err = core.ArchiveRun(cmd.Context(), queries, runRow.Run, logger)
 		if err != nil {
 			core.LogErrorAndExit(logger, err, errors.New("unable to archive run"))
 		}

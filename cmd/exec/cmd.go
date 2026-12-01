@@ -153,18 +153,26 @@ func execRun(
 		}
 	}
 
-	isRunning, err := db.IsJobRunning(context.Background(), jobName)
-	if err != nil || isRunning {
+	isRunning, err := db.IsJobRunning(ctx, jobName)
+	if err != nil {
+		logger.Error(err.Error())
+		return skipRun(jobRow.Job, logFile, db, ctx, logger)
+	}
+	if isRunning {
+		ok, err := core.CleanUpOrphanedRuns(ctx, db, logger, jobName)
 		if err != nil {
 			logger.Error(err.Error())
 		}
-		return skipRun(
-			jobRow.Job,
-			logFile,
-			db,
-			context.Background(),
-			logger,
-		)
+		if !ok {
+			return skipRun(jobRow.Job, logFile, db, ctx, logger)
+		}
+		isRunning, err = db.IsJobRunning(context.Background(), jobName)
+		if err != nil {
+			logger.Error(err.Error())
+		}
+		if err != nil || isRunning {
+			return skipRun(jobRow.Job, logFile, db, ctx, logger)
+		}
 	}
 
 	stdout, err := os.CreateTemp(conf.LogDir, jobName+".*.log")

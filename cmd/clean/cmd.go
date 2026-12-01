@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/samcarswell/troc/cmd"
-	"github.com/samcarswell/troc/cmd/lib"
 	"github.com/samcarswell/troc/config"
 	"github.com/samcarswell/troc/core"
 	"github.com/spf13/cobra"
@@ -42,7 +41,7 @@ var cleanCmd = &cobra.Command{
 			logger.Info("No runs found.")
 		}
 		for _, run := range runs {
-			err := lib.ArchiveRun(ctx, queries, run.Run, logger)
+			err := core.ArchiveRun(ctx, queries, run.Run, logger)
 			if err != nil {
 				logger.Error("Failed to archive run", "err", err)
 				continue

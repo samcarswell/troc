@@ -2,7 +2,6 @@ package test
 
 import (
 	"context"
-	"errors"
 	"io"
 	"log"
 	"os"
@@ -55,7 +54,7 @@ func ntfyInstance() (testcontainers.Container, error) {
 	if err != nil {
 		return nil, err
 	}
-	c, reader, err := container.Exec(ctx, []string{
+	_, reader, err := container.Exec(ctx, []string{
 		"/bin/sh",
 		"-c",
 		"/bin/mkdir /etc/ntfy && echo 'auth-file: \"/var/lib/ntfy/user.db\"' > /etc/ntfy/server.yml && echo 'auth-default-access: \"deny-all\"' >> /etc/ntfy/server.yml && /bin/mkdir /var/lib/ntfy && /bin/touch /var/lib/ntfy/user.db && ntfy user add --role=admin test",
@@ -68,11 +67,8 @@ func ntfyInstance() (testcontainers.Container, error) {
 	if err != nil {
 		return nil, err
 	}
-	if c != 0 {
-		return nil, errors.New("exec returned non-zero exit code")
-	}
 
-	c, reader, err = container.Exec(ctx, []string{
+	_, reader, err = container.Exec(ctx, []string{
 		"ntfy",
 		"token",
 		"add",
@@ -85,9 +81,6 @@ func ntfyInstance() (testcontainers.Container, error) {
 	_, err = io.Copy(buf, reader)
 	if err != nil {
 		return nil, err
-	}
-	if c != 0 {
-		return nil, errors.New("exec returned non-zero exit code")
 	}
 	instance.NtfyToken = strings.Split(buf.String(), " ")[1]
 

@@ -192,6 +192,52 @@ func (q *Queries) GetRun(ctx context.Context, id int64) (GetRunRow, error) {
 	return i, err
 }
 
+const getRunningJobRuns = `-- name: GetRunningJobRuns :many
+select
+    runs.id, runs.job_id, runs.start_time, runs.end_time, runs.log_file, runs.exec_log_file, runs.status, runs.pid, runs.is_archived
+from runs, jobs
+where runs.job_id = jobs.id
+and runs.status = 'Running'
+and jobs.name = ?
+`
+
+type GetRunningJobRunsRow struct {
+	Run Run
+}
+
+func (q *Queries) GetRunningJobRuns(ctx context.Context, name string) ([]GetRunningJobRunsRow, error) {
+	rows, err := q.db.QueryContext(ctx, getRunningJobRuns, name)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetRunningJobRunsRow
+	for rows.Next() {
+		var i GetRunningJobRunsRow
+		if err := rows.Scan(
+			&i.Run.ID,
+			&i.Run.JobID,
+			&i.Run.StartTime,
+			&i.Run.EndTime,
+			&i.Run.LogFile,
+			&i.Run.ExecLogFile,
+			&i.Run.Status,
+			&i.Run.Pid,
+			&i.Run.IsArchived,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getRuns = `-- name: GetRuns :many
 select
     runs.id, runs.job_id, runs.start_time, runs.end_time, runs.log_file, runs.exec_log_file, runs.status, runs.pid, runs.is_archived,

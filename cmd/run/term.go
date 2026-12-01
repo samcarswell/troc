@@ -2,14 +2,10 @@ package cmd
 
 import (
 	"context"
-	"database/sql"
-	"errors"
 	"log/slog"
-	"strconv"
 
 	"github.com/samcarswell/troc/config"
 	"github.com/samcarswell/troc/core"
-	"github.com/samcarswell/troc/data"
 	"github.com/samcarswell/troc/opts"
 	"github.com/spf13/cobra"
 )
@@ -28,32 +24,16 @@ if it is still running it will update the run again once it completes.
 
 This command will fail if the run is in any other state than 'running'.
 `,
-	Run: func(cmd *cobra.Command, args []string) {
+	RunE: func(cmd *cobra.Command, args []string) error {
 		logger := slog.Default()
 		runId := opts.GetInt64OrExit(cmd, "run-id")
 		queries := config.GetDatabase(cmd.Context())
 		conf := config.GetConfig()
 
-		runRow, err := queries.GetRun(context.Background(), runId)
+		err := core.TermRun(cmd.Context(), queries, logger, runId)
 		if err != nil {
-			if err == sql.ErrNoRows {
-				core.LogErrorAndExit(logger, errors.New("run with id "+strconv.FormatInt(runId, 10)+" not found"))
-			} else {
-				core.LogErrorAndExit(logger, err)
-			}
+			return err
 		}
-		if runRow.Run.Status != string(core.RunStatusRunning) {
-			core.LogErrorAndExit(logger, errors.New("run must be in a running state to manually fail"))
-		}
-		err = queries.EndRun(cmd.Context(), data.EndRunParams{
-			Status: string(core.RunStatusTerminated),
-			ID:     runId,
-		})
-		if err != nil {
-			core.LogErrorAndExit(logger, err)
-		}
-
-		core.LogRunManuallyTerminated(logger, runId, runRow.Job.Name)
 
 		updRunRow, err := queries.GetRun(context.Background(), runId)
 		if err != nil {
@@ -72,6 +52,7 @@ This command will fail if the run is in any other state than 'running'.
 			Pid:           core.FormatPid(updRunRow.Run.Pid),
 		}
 		core.PrintJson(data)
+		return nil
 	},
 }
 

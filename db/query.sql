@@ -85,3 +85,11 @@ from runs, jobs
 where runs.job_id = jobs.id
 and runs.status = 'Running'
 and jobs.name = ?;
+
+-- name: GetRunningJobRuns :many
+select
+    sqlc.embed(runs)
+from runs, jobs
+where runs.job_id = jobs.id
+and runs.status = 'Running'
+and jobs.name = ?;

@@ -1,11 +1,19 @@
 #!/bin/bash
 
-OUTPUT_DIR="${1:-.}"
-OUTPUT_FILE="$OUTPUT_DIR/troc"
-VERSION=$(git describe --tags)
+if [[ -z "$TROC_BUILD_VERSION" ]]; then
+    if ! git rev-parse --is-inside-work-tree >/dev/null; then
+        echo 'Error: Not a git repo. Use $TROC_BUILD_VERSION to set the build version'
+        exit 1
+    fi
+    set -e
+    TROC_BUILD_VERSION=$(git describe --tags)
+fi
+TROC_BUILD_OUTPUT_DIR="${1:-.}"
+TROC_BUILD_OUTPUT_FILE="$TROC_BUILD_OUTPUT_DIR/troc"
 
-echo "Building troc version $VERSION executable at $OUTPUT_FILE"
+echo "Building troc version $TROC_BUILD_VERSION executable at $TROC_BUILD_OUTPUT_FILE"
 
+set -e
 # Use `go tool nm` to find this
-LDFLAGS="-X 'github.com/samcarswell/troc/cmd.version=$VERSION'"
-go build -o $OUTPUT_FILE -ldflags="$LDFLAGS" main.go
+LDFLAGS="-X 'github.com/samcarswell/troc/cmd.version=$TROC_BUILD_VERSION'"
+go build -o $TROC_BUILD_OUTPUT_FILE -ldflags="$LDFLAGS" main.go

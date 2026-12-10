@@ -4,3 +4,4 @@ trochilus
 troc
 build-server
 c.out
+!.tito/**/*

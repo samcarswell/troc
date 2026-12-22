@@ -1,5 +1,5 @@
 Name:           troc
-Version: 0.6.0
+Version: 0.6.1
 Release:        1%{?dist}
 Summary:        Simple cron (or any script) monitoring
 
@@ -38,6 +38,9 @@ install -Dm0755 %{name} %{buildroot}%{_bindir}/%{name}
 %doc CHANGELOG.md
 
 %changelog
+* Tue Dec 22 2026 Samuel Carswell <samuelrcarswell@gmail.com> 0.6.1-1
+- 
+
 * Fri Dec 11 2026 Samuel Carswell <samuelrcarswell@gmail.com> 0.6.0-1
 - 
 - ### Added

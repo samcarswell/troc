@@ -40,6 +40,8 @@ install -Dm0755 %{name} %{buildroot}%{_bindir}/%{name}
 %changelog
 * Tue Dec 22 2026 Samuel Carswell <samuelrcarswell@gmail.com> 0.6.1-1
 - 
+- ### Added
+- `duration_seconds` output for a run displaying the total numbers of seconds, including `Running` runs.
 
 * Fri Dec 11 2026 Samuel Carswell <samuelrcarswell@gmail.com> 0.6.0-1
 - 

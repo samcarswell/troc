@@ -52,3 +52,10 @@ func FormatDuration(start time.Time, end time.Time) string {
 	}
 	return end.Sub(start).String()
 }
+
+func FormatDurationSeconds(start time.Time, end time.Time) string {
+	if end.IsZero() {
+		end = time.Now()
+	}
+	return strconv.Itoa(int(end.Sub(start).Seconds()))
+}

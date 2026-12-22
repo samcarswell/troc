@@ -61,15 +61,16 @@ This command will fail if the run is in any other state than 'running'.
 		}
 
 		data := core.RunShow{
-			ID:            updRunRow.Run.ID,
-			JobName:       updRunRow.Job.Name,
-			StartTime:     core.FormatTime(updRunRow.Run.StartTime, conf.LocalTime),
-			EndTime:       core.FormatTime(updRunRow.Run.EndTime.Time, conf.LocalTime),
-			LogFile:       updRunRow.Run.LogFile,
-			SystemLogFile: updRunRow.Run.ExecLogFile,
-			Status:        updRunRow.Run.Status,
-			Duration:      core.FormatDuration(updRunRow.Run.StartTime, updRunRow.Run.EndTime.Time),
-			Pid:           core.FormatPid(updRunRow.Run.Pid),
+			ID:              updRunRow.Run.ID,
+			JobName:         updRunRow.Job.Name,
+			StartTime:       core.FormatTime(updRunRow.Run.StartTime, conf.LocalTime),
+			EndTime:         core.FormatTime(updRunRow.Run.EndTime.Time, conf.LocalTime),
+			LogFile:         updRunRow.Run.LogFile,
+			SystemLogFile:   updRunRow.Run.ExecLogFile,
+			Status:          updRunRow.Run.Status,
+			Duration:        core.FormatDuration(updRunRow.Run.StartTime, updRunRow.Run.EndTime.Time),
+			DurationSeconds: core.FormatDurationSeconds(updRunRow.Run.StartTime, updRunRow.Run.EndTime.Time),
+			Pid:             core.FormatPid(updRunRow.Run.Pid),
 		}
 		core.PrintJson(data)
 	},

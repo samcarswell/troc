@@ -11,16 +11,17 @@ const (
 )
 
 type RunShow struct {
-	ID            int64  `json:"id"`
-	JobName       string `json:"job_name"`
-	StartTime     string `json:"start_time"`
-	EndTime       string `json:"end_time"`
-	LogFile       string `json:"log_file"`
-	SystemLogFile string `json:"system_log_file"`
-	Status        string `json:"status"`
-	Duration      string `json:"duration"`
-	Pid           string `json:"pid"`
-	IsArchived    bool   `json:"is_archived"`
+	ID              int64  `json:"id"`
+	JobName         string `json:"job_name"`
+	StartTime       string `json:"start_time"`
+	EndTime         string `json:"end_time"`
+	LogFile         string `json:"log_file"`
+	SystemLogFile   string `json:"system_log_file"`
+	Status          string `json:"status"`
+	Duration        string `json:"duration"`
+	DurationSeconds string `json:"duration_seconds"`
+	Pid             string `json:"pid"`
+	IsArchived      bool   `json:"is_archived"`
 }
 
 type RunNotify struct {

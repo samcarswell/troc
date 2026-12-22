@@ -58,15 +58,16 @@ var execCmd = &cobra.Command{
 		)
 
 		data := core.RunShow{
-			ID:            completedRun.Run.ID,
-			JobName:       completedRun.Job.Name,
-			StartTime:     core.FormatTime(completedRun.Run.StartTime, conf.LocalTime),
-			EndTime:       core.FormatTime(completedRun.Run.EndTime.Time, conf.LocalTime),
-			LogFile:       completedRun.Run.LogFile,
-			SystemLogFile: completedRun.Run.ExecLogFile,
-			Status:        completedRun.Run.Status,
-			Pid:           core.FormatPid(completedRun.Run.Pid),
-			Duration:      core.FormatDuration(completedRun.Run.StartTime, completedRun.Run.EndTime.Time),
+			ID:              completedRun.Run.ID,
+			JobName:         completedRun.Job.Name,
+			StartTime:       core.FormatTime(completedRun.Run.StartTime, conf.LocalTime),
+			EndTime:         core.FormatTime(completedRun.Run.EndTime.Time, conf.LocalTime),
+			LogFile:         completedRun.Run.LogFile,
+			SystemLogFile:   completedRun.Run.ExecLogFile,
+			Status:          completedRun.Run.Status,
+			Pid:             core.FormatPid(completedRun.Run.Pid),
+			Duration:        core.FormatDuration(completedRun.Run.StartTime, completedRun.Run.EndTime.Time),
+			DurationSeconds: core.FormatDurationSeconds(completedRun.Run.StartTime, completedRun.Run.EndTime.Time),
 		}
 
 		notifyData := core.RunNotify{

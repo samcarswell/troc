@@ -55,15 +55,16 @@ var listCmd = &cobra.Command{
 
 		for _, runRow := range runRows {
 			data := core.RunShow{
-				ID:            runRow.Run.ID,
-				JobName:       runRow.Job.Name,
-				StartTime:     core.FormatTime(runRow.Run.StartTime, conf.LocalTime),
-				EndTime:       core.FormatTime(runRow.Run.EndTime.Time, conf.LocalTime),
-				LogFile:       runRow.Run.LogFile,
-				SystemLogFile: runRow.Run.ExecLogFile,
-				Status:        runRow.Run.Status,
-				Pid:           core.FormatPid(runRow.Run.Pid),
-				Duration:      core.FormatDuration(runRow.Run.StartTime, runRow.Run.EndTime.Time),
+				ID:              runRow.Run.ID,
+				JobName:         runRow.Job.Name,
+				StartTime:       core.FormatTime(runRow.Run.StartTime, conf.LocalTime),
+				EndTime:         core.FormatTime(runRow.Run.EndTime.Time, conf.LocalTime),
+				LogFile:         runRow.Run.LogFile,
+				SystemLogFile:   runRow.Run.ExecLogFile,
+				Status:          runRow.Run.Status,
+				Pid:             core.FormatPid(runRow.Run.Pid),
+				Duration:        core.FormatDuration(runRow.Run.StartTime, runRow.Run.EndTime.Time),
+				DurationSeconds: core.FormatDurationSeconds(runRow.Run.StartTime, runRow.Run.EndTime.Time),
 			}
 			rows = append(rows, data)
 		}
